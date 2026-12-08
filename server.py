@@ -169,6 +169,10 @@ class Handler(SimpleHTTPRequestHandler):
     def guess_type(self, path):
         name = Path(str(path)).name.lower()
         result = super().guess_type(path)
+        if name.endswith(".woff2"):
+            if isinstance(result, tuple):
+                return "font/woff2", result[1]
+            return "font/woff2"
         if name != "manifest.json" and not name.endswith(".webmanifest"):
             return result
         if isinstance(result, tuple):

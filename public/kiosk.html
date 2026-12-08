@@ -24,9 +24,23 @@
   <link rel="apple-touch-icon" sizes="512x512" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&family=Audiowide&family=Exo+2:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=redpage" />
   <style>
+    @font-face {
+      font-family: "Soma Display";
+      src: url("/brand/soma-display.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Soma Text";
+      src: url("/brand/soma-text.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
     .kiosk-mote {
       position: fixed;
       top: max(6px, env(safe-area-inset-top));
@@ -261,20 +275,120 @@
     .kiosk-red-jump[hidden] {
       display: none !important;
     }
-    .kiosk-about-pane h2 {
-      margin: 0 0 0.7em;
-      color: #ff4d6d;
-      font-family: var(--font-display);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
+    body.kiosk-red-open { background: #000; }
+    .kiosk-red-still[hidden] { display: none !important; }
+    .kiosk-red-still {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
-    .kiosk-about-pane p.kiosk-red-consent {
-      color: var(--ink);
+    .kiosk-red-still img {
+      position: absolute;
+      display: block;
+      width: max(1120px, calc(1600px - 25vw));
+      max-width: none;
+      height: auto;
+      left: min(30vw, calc(78.571vw - 932.57px));
+      top: calc(92px + 0.42 * (100vh - 92px) + 10vh);
+      transform: translateY(-42%) scale(0.8);
+      transform-origin: center center;
+      opacity: 0.58;
+      mix-blend-mode: screen;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, #000 0%, #000 64%, transparent 94%);
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, #000 0%, #000 64%, transparent 94%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    body.kiosk-red-open .kiosk-top,
+    body.kiosk-red-open .kiosk-about-tabs,
+    .kiosk-red-copy {
+      position: relative;
+      z-index: 1;
+    }
+    .kiosk-red-copy { width: min(640px, 100%); }
+    .kiosk-red-page .kiosk-red-kicker {
+      margin: 0;
+      font-family: "Azeret Mono", ui-monospace, monospace;
+      color: #ff000b;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+    .kiosk-red-page h2 {
+      margin: 0.35rem 0 0.35rem;
+      font-family: "Soma Display", "Azeret Mono", sans-serif;
+      font-weight: 400;
+      font-size: clamp(4.8rem, 14vw, 8.5rem);
+      letter-spacing: 0.16em;
+      line-height: 0.85;
+      color: #ff000b;
+      text-transform: none;
+    }
+    .kiosk-red-page .kiosk-return { color: #ff000b; }
+    .kiosk-red-word {
+      font-family: "Soma Display", "Azeret Mono", sans-serif;
+      letter-spacing: 0.06em;
+      margin-left: 0.55em;
+      margin-right: 0.12em;
+    }
+    .kiosk-red-page p {
+      margin: 0;
+      max-width: 38rem;
+      color: #00f5ff;
+      font-family: "Soma Text", "Azeret Mono", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .kiosk-red-page .kiosk-red-welcome { margin-top: 1.45rem; }
+    .kiosk-red-page .kiosk-red-acts {
+      margin: 0.35rem 0 0;
+      max-width: 100%;
+      font-family: "Soma Display", "Azeret Mono", sans-serif;
+      font-size: clamp(0.66rem, 3.9vw, 1.45rem);
+      letter-spacing: 0.1em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .kiosk-red-page .kiosk-red-note {
+      margin-top: 1.4rem;
+      border-left: 2px solid #ff000b;
+      padding-left: 1rem;
+      color: #ff000b;
+      font-size: clamp(0.68rem, 3.55vw, 1.12rem);
+      white-space: nowrap;
+    }
+    @media (max-width: 800px) {
+      .kiosk-red-copy { width: min(720px, 100%); }
+      .kiosk-red-still img {
+        mix-blend-mode: normal;
+        width: 175%;
+        left: -38%;
+        top: calc(92px + 2.5rem + 10vh);
+        transform: scale(0.8);
+        opacity: 0.62;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+          linear-gradient(to bottom, #000 0%, #000 62%, transparent 92%);
+        mask-image:
+          linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+          linear-gradient(to bottom, #000 0%, #000 62%, transparent 92%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
     }
   </style>
 </head>
 <body class="kiosk">
+  <div class="kiosk-red-still" id="kiosk-red-still" hidden aria-hidden="true">
+    <img src="/brand/red-still.jpg" alt="">
+  </div>
   <button type="button" class="kiosk-mote" id="kiosk-mote" aria-hidden="true" tabindex="-1"></button>
   <div id="kiosk-saver" class="kiosk-saver" hidden aria-hidden="true">
     <div class="kiosk-saver-spine" aria-hidden="true">
@@ -340,12 +454,16 @@
         <p>In recent years, I've developed a new modality specifically for nightlife called <span class="kiosk-sr">Somatic Return℠</span>. Its premise is simple: to bring you back into your body, reconnect you with the present moment, and counter the overwhelm that can come with crowded, high-energy social environments.</p>
         <p>Rather than leaving an event to self-regulate, give yourself 5–10 minutes for a focused session designed to restore a sense of ease, presence, and comfort—so you can get back to the party feeling more like you.</p>
       </div>
-      <div id="about-red" class="kiosk-about-pane" hidden>
-        <h2>SOMATIC RETURN: RED</h2>
-        <p>An impact-based sensory experience by Soma Sanctuary.</p>
-        <p>RED explores a more intense pathway to Somatic Return through deliberate, controlled percussive touch using leather implements. By shifting the body's sensory focus, the experience is designed to interrupt habitual patterns of tension and attention, creating an opportunity for heightened present-moment awareness and a different relationship to bodily sensation.</p>
-        <p class="kiosk-red-consent">The experience is consent-led, individually calibrated, and grounded in clear communication between practitioner and participant.</p>
-        <p>Same method. Different intensity.</p>
+      <div id="about-red" class="kiosk-about-pane kiosk-red-page" hidden>
+        <article class="kiosk-red-copy">
+          <p class="kiosk-red-kicker">Somatic Return</p>
+          <h2>RED</h2>
+          <p class="kiosk-red-acts"><span class="kiosk-return">R</span>ELAX <span class="kiosk-return">•</span> <span class="kiosk-return">E</span>NDURE <span class="kiosk-return">•</span> <span class="kiosk-return">D</span>ESCEND</p>
+          <p class="kiosk-red-welcome">Welcome to the <span class="kiosk-return kiosk-red-word">RED</span> option.</p>
+          <p>Delivered in short, percussive, deliberate strikes with leather implements, applied to predetermined anatomical regions. It shifts where your attention sits, breaks your loop of tension, fosters cognitive suspension, and then brings you into the present moment, flushed with endorphins, ready to get back to the party.</p>
+          <p>Audiences welcome.</p>
+          <p class="kiosk-red-note">When your left hand goes up, your session ends.</p>
+        </article>
       </div>
     </section>
 
@@ -465,6 +583,18 @@
       if (tabStd) tabStd.classList.toggle("is-on", !wantRed);
       if (tabRed) tabRed.classList.toggle("is-on", wantRed);
       if (redUnlocked) setExperience(wantRed ? "red" : "standard");
+      paintRedPage();
+    }
+
+    function paintRedPage() {
+      const redPane = document.getElementById("about-red");
+      const open = !aboutView.classList.contains("hidden") && redPane && !redPane.hidden;
+      document.body.classList.toggle("kiosk-red-open", open);
+      const still = document.getElementById("kiosk-red-still");
+      if (still) {
+        still.hidden = !open;
+        still.setAttribute("aria-hidden", "true");
+      }
     }
 
     function syncRedUi() {
@@ -514,6 +644,7 @@
       errorEl.textContent = "";
       joinBtn.disabled = false;
       syncRedJump();
+      paintRedPage();
       if (focusName) document.getElementById("name").focus();
     }
 
@@ -529,6 +660,7 @@
       kioskFoot.hidden = true;
       aboutView.scrollTop = 0;
       syncRedJump();
+      paintRedPage();
     }
 
     function resetForNextGuest() {
@@ -649,6 +781,7 @@
         aboutBackBtn.hidden = true;
         kioskFoot.hidden = false;
         syncRedJump();
+        paintRedPage();
       } catch {
         errorEl.textContent = "Could not join. Check the connection and try again.";
         errorEl.classList.remove("hidden");
